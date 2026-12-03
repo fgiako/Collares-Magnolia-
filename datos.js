@@ -150,7 +150,7 @@ window.MAGNOLIA = {
     { codigo: "HNUDO-08", categoria: "pulseras-hombre", linea: "Nudo ajustable", precio: 7990, hay: true, fotos: ["hnudo-11.jpg"] },
     { codigo: "HIMAN-01", categoria: "pulseras-hombre", linea: "Broche de imán", precio: 10990, hay: true, fotos: ["himan-01.jpg"] },
     { codigo: "PM1-001", categoria: "pulseras-mujer", linea: "Modelo 1", precio: 7990, hay: true, cu: true, item: "pulsera", orden: "de arriba hacia abajo", opciones: 7, marcas: [[28,13],[22,24],[25,34],[20,43],[20,55],[18,67],[18,80]], fotos: ["ma-01.jpg"] },
-    { codigo: "PM1-002", categoria: "pulseras-mujer", linea: "Modelo 1", precio: 7990, hay: true, cu: true, item: "pulsera", orden: "de arriba hacia abajo", opciones: 11, marcas: [[27,10],[27,21],[27,30],[27,38],[28,46],[28,53],[28,60],[28,66],[28,73],[28,81],[28,90]], fotos: ["ma-02.jpg"] },
+    { codigo: "PM1-002", categoria: "pulseras-mujer", linea: "Modelo 1", precio: 7990, hay: true, agotadas: [5, 6], cu: true, item: "pulsera", orden: "de arriba hacia abajo", opciones: 11, marcas: [[27,10],[27,21],[27,30],[27,38],[28,46],[28,53],[28,60],[28,66],[28,73],[28,81],[28,90]], fotos: ["ma-02.jpg"] },
     { codigo: "PM2-001", categoria: "pulseras-mujer", linea: "Modelo 2", precio: 4990, hay: true, cu: true, item: "pulsera", opciones: 6, marcas: [[6,43],[40,24],[11,72],[63,35],[90,75],[92,38]], fotos: ["md-01.jpg"] },
     { codigo: "PM2-002", categoria: "pulseras-mujer", linea: "Modelo 2", precio: 4990, hay: true, cu: true, item: "pulsera", opciones: 4, marcas: [[14,30],[18,88],[82,34],[84,88]], fotos: ["md-02.jpg"] },
   ]

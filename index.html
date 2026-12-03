@@ -426,6 +426,10 @@
   .opc-t { font-size: 14px; color: var(--ink-soft); }
   .opc-b { display: flex; gap: 8px; flex-wrap: wrap; }
   .opc-b .chip { padding: 6px 16px; }
+  .opc-b .chip:disabled, .marca:disabled { cursor: not-allowed; color: var(--agotado); border-color: var(--line); background: transparent; }
+  .opc-b .chip:disabled { text-decoration: line-through; }
+  .marca:disabled { opacity: .85; background: color-mix(in srgb, var(--surface) 70%, transparent); text-decoration: line-through; box-shadow: none; }
+  .marca:disabled:hover { transform: translate(-50%, -50%); }
 
   /* ---------- foto de modelo (sin código) ---------- */
   .modelos { display: flex; justify-content: center; gap: 14px; max-width: 1180px; margin: 26px auto 0; }
@@ -1034,8 +1038,8 @@
       var marcas = "";
       if (i === 0 && p.marcas) {
         p.marcas.forEach(function (m, k) {
-          marcas += '<button class="marca" data-o="' + (k + 1) + '" aria-pressed="false" aria-label="' + cap(p.item || "collar") + ' ' + (k + 1) +
-            '" style="left:' + m[0] + '%;top:' + m[1] + '%">' + (k + 1) + '</button>';
+          marcas += '<button class="marca" data-o="' + (k + 1) + '" aria-pressed="false" aria-label="' + cap(p.item || "collar") + ' ' + (k + 1) + (opcAgotada(p, k + 1) ? ' (agotada)' : '') +
+            '"' + (opcAgotada(p, k + 1) ? ' disabled' : '') + ' style="left:' + m[0] + '%;top:' + m[1] + '%">' + (k + 1) + '</button>';
         });
       }
       return '<div class="foto-wrap"><img src="fotos/' + f + '" alt="' + p.codigo + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : "") + '>' + marcas + '</div>';
@@ -1046,7 +1050,7 @@
       var it = p.item || "collar", fem = it === "pulsera";
       document.getElementById("fichaOpcT").textContent = "¿Cuál de " + (fem ? "las " : "los ") + p.opciones + " quieres? Los números están en la foto, " + (p.orden || "de izquierda a derecha") + ".";
       var bs = "";
-      for (var k = 1; k <= p.opciones; k++) bs += '<button class="chip" data-o="' + k + '" aria-pressed="false">' + cap(it) + ' ' + k + '</button>';
+      for (var k = 1; k <= p.opciones; k++) bs += '<button class="chip" data-o="' + k + '" aria-pressed="false"' + (opcAgotada(p, k) ? ' disabled' : '') + '>' + cap(it) + ' ' + k + (opcAgotada(p, k) ? ' · agotada' : '') + '</button>';
       document.getElementById("fichaOpcB").innerHTML = bs;
       opc.hidden = false;
     } else {
@@ -1069,6 +1073,9 @@
     abrir("ficha", foco);
     document.getElementById("fichaClose").focus();
   }
+
+  /* opciones agotadas dentro de una foto con varias piezas (p.agotadas = [5, 6]) */
+  function opcAgotada(p, n) { return !!(p.agotadas && p.agotadas.indexOf(n) !== -1); }
 
   function refrescarAgregar() {
     var p = fichaActual, add = document.getElementById("add");
