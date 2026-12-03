@@ -1,0 +1,1201 @@
+<title>Collares Magnolia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,400&family=Marck+Script&display=swap">
+
+<style>
+  :root {
+    /* tomados del catálogo de Magnolia */
+    --ground:    #E3E2DD;
+    --surface:   #F3F2EF;
+    --surface-2: #DAD9D3;
+    --ink:       #2C2A25;
+    --ink-soft:  #5F5C54;
+    --ink-faint: #8C887E;
+    --line:      #CDCCC4;
+    --line-soft: #D7D6CF;
+
+    --vino:      #591723;
+    --vino-hov:  #43111B;
+    --oliva:     #6A6B38;
+    --on-vino:   #F3F2EF;
+
+    --hero-bg:   #591723;
+    --hero-fg:   #F0EDE7;
+    --hero-dim:  #C3A7A7;
+
+    --agotado:   #8C887E;
+    --sombra:    0 1px 2px rgba(35,32,27,.06), 0 14px 32px -20px rgba(35,32,27,.45);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:    #1A1917;
+      --surface:   #24231F;
+      --surface-2: #2E2D28;
+      --ink:       #EDEBE4;
+      --ink-soft:  #B5B1A6;
+      --ink-faint: #8A867B;
+      --line:      #3B3A34;
+      --line-soft: #2F2E29;
+
+      --vino:      #E0A7AF;
+      --vino-hov:  #EFC2C8;
+      --oliva:     #A8AA6E;
+      --on-vino:   #29131A;
+
+      --hero-bg:   #2B1319;
+      --hero-fg:   #EDEBE4;
+      --hero-dim:  #B39795;
+
+      --agotado:   #8A867B;
+      --sombra:    0 1px 2px rgba(0,0,0,.45), 0 14px 32px -20px rgba(0,0,0,.85);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:    #1A1917;
+    --surface:   #24231F;
+    --surface-2: #2E2D28;
+    --ink:       #EDEBE4;
+    --ink-soft:  #B5B1A6;
+    --ink-faint: #8A867B;
+    --line:      #3B3A34;
+    --line-soft: #2F2E29;
+
+    --vino:      #E0A7AF;
+    --vino-hov:  #EFC2C8;
+    --oliva:     #A8AA6E;
+    --on-vino:   #29131A;
+
+    --hero-bg:   #2B1319;
+    --hero-fg:   #EDEBE4;
+    --hero-dim:  #B39795;
+
+    --agotado:   #8A867B;
+    --sombra:    0 1px 2px rgba(0,0,0,.45), 0 14px 32px -20px rgba(0,0,0,.85);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  img, svg { max-width: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Jost", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  :focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
+
+  .script {
+    font-family: "Marck Script", "Segoe Script", cursive;
+    font-weight: 400;
+    letter-spacing: .02em;
+  }
+
+  .wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+
+  /* ---------- aviso ---------- */
+  .draft {
+    background: var(--oliva);
+    color: #F5F4EC;
+    font-size: 11.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: center;
+    padding-block: 7px;
+    padding-inline: 20px;
+  }
+
+  /* ---------- barra ---------- */
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 40;
+    background: color-mix(in srgb, var(--ground) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .topbar-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 11px;
+  }
+
+  .mark {
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .mark b {
+    font-family: "Marck Script", "Segoe Script", cursive;
+    font-weight: 400;
+    font-size: 27px;
+    line-height: 1;
+    color: var(--vino);
+  }
+
+  .mark span {
+    font-size: 10.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--oliva);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 460px) { .mark span { display: none; } }
+
+  .cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 14px;
+    background: var(--surface);
+    white-space: nowrap;
+    transition: border-color .15s;
+  }
+
+  .cart-btn:hover { border-color: var(--vino); }
+
+  .cart-btn .n {
+    display: grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding-inline: 5px;
+    border-radius: 999px;
+    background: var(--vino);
+    color: var(--on-vino);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cart-btn[data-vacio="1"] .n { background: var(--line); color: var(--ink-faint); }
+
+  /* ---------- hero ---------- */
+  .hero { background: var(--hero-bg); color: var(--hero-fg); }
+
+  .hero-in {
+    padding-block: 42px 40px;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero .script { font-size: clamp(38px, 9vw, 62px); line-height: 1.05; color: var(--hero-fg); }
+
+  .hero p {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--hero-dim);
+    font-size: 16px;
+  }
+
+  .hero .ig { font-size: 14.5px; }
+  .hero .ig a { color: var(--hero-fg); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--hero-fg) 45%, transparent); }
+  .hero .ig a:hover { border-bottom-color: var(--hero-fg); }
+
+  .hero .sub {
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--hero-dim);
+  }
+
+  .tira {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  @media (min-width: 700px) { .tira { grid-template-columns: repeat(5, 1fr); } }
+
+  .tira div { aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2); }
+  .tira img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- categorías ---------- */
+  .cats {
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + 50px);
+    z-index: 35;
+    background: color-mix(in srgb, var(--ground) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cats-in {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cats-in::-webkit-scrollbar { display: none; }
+
+  .cat {
+    padding: 13px 15px 11px;
+    font-size: 15px;
+    color: var(--ink-faint);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .15s, border-color .15s;
+  }
+
+  .cat:hover { color: var(--vino); }
+
+  .cat[aria-pressed="true"] {
+    color: var(--vino);
+    border-bottom-color: var(--vino);
+    font-weight: 500;
+  }
+
+  .cat .c { font-size: 11.5px; opacity: .6; margin-left: 5px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- filtros de línea ---------- */
+  .filtros {
+    border-bottom: 1px solid var(--line-soft);
+    padding-block: 12px;
+  }
+
+  .filtros-in {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: transparent;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+
+  .chip:hover { border-color: var(--vino); color: var(--vino); }
+
+  .chip[aria-pressed="true"] {
+    background: var(--vino);
+    border-color: var(--vino);
+    color: var(--on-vino);
+  }
+
+  .chip .c { font-size: 11.5px; opacity: .65; margin-left: 5px; font-variant-numeric: tabular-nums; }
+
+  .solo {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .solo input { accent-color: var(--vino); width: 16px; height: 16px; cursor: pointer; }
+
+  /* ---------- descripción de línea ---------- */
+  .lineadesc {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    text-align: center;
+    padding-block: 34px 6px;
+  }
+
+  .lineadesc .script { font-size: clamp(30px, 6.5vw, 42px); color: var(--vino); line-height: 1.1; }
+  .lineadesc p { margin: 0; max-width: 52ch; color: var(--ink-soft); font-size: 15.5px; }
+
+  /* ---------- grilla ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 14px;
+    padding-block: 26px 10px;
+  }
+
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; } }
+  @media (min-width: 920px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 22px; } }
+
+  .card { display: flex; flex-direction: column; gap: 9px; text-align: left; padding: 0; }
+
+  .shot {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s cubic-bezier(.2,.7,.3,1);
+  }
+
+  .card:hover .shot img, .card:focus-visible .shot img { transform: scale(1.04); }
+
+  .etq {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: color-mix(in srgb, var(--ink) 82%, transparent);
+    color: var(--ground);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: center;
+    padding-block: 5px;
+  }
+
+  .dos {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    background: var(--surface);
+    color: var(--oliva);
+    border: 1px solid var(--line);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 999px;
+  }
+
+  .card-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+
+  .cod {
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    color: var(--oliva);
+    font-weight: 500;
+  }
+
+  .precio { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .precio[data-hay="0"] { color: var(--agotado); text-decoration: line-through; }
+
+  .vacio { text-align: center; color: var(--ink-faint); padding-block: 70px; font-size: 15px; }
+
+  /* ---------- elegir cuál de los collares de la foto ---------- */
+  .foto-wrap { position: relative; }
+  .marca {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 22px; height: 22px; border-radius: 999px;
+    display: grid; place-items: center; padding: 0;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    color: var(--vino); border: 1px solid var(--vino);
+    font-size: 11.5px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums;
+    box-shadow: 0 1px 3px rgba(35,32,27,.28);
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .marca:hover { transform: translate(-50%, -50%) scale(1.12); }
+  .marca[aria-pressed="true"] { background: var(--vino); color: var(--on-vino); }
+  .opciones { display: grid; gap: 8px; }
+  .opc-t { font-size: 14px; color: var(--ink-soft); }
+  .opc-b { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opc-b .chip { padding: 6px 16px; }
+
+  /* ---------- foto de modelo (sin código) ---------- */
+  .modelos { display: flex; justify-content: center; gap: 14px; max-width: 1180px; margin: 26px auto 0; }
+  .modelo { flex: 0 1 380px; min-width: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2); }
+  .modelo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- sección todavía sin productos ---------- */
+  .proxima {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+    padding-block: 58px 70px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    margin-top: 26px;
+  }
+
+  .proxima .script { font-size: clamp(30px, 6.5vw, 42px); color: var(--vino); line-height: 1.1; }
+  .proxima p { margin: 0; max-width: 42ch; color: var(--ink-soft); font-size: 15.5px; padding-inline: 20px; }
+
+  .proxima a {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--vino);
+    color: var(--vino);
+    text-decoration: none;
+    font-size: 14.5px;
+    margin-top: 4px;
+    transition: background .15s, color .15s;
+  }
+
+  .proxima a:hover { background: var(--vino); color: var(--on-vino); }
+
+  /* ---------- info ---------- */
+  .info {
+    display: grid;
+    gap: 1px;
+    margin-block: 64px 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  @media (min-width: 780px) { .info { grid-template-columns: repeat(3, 1fr); } .info.sin-detalle { background: transparent; border: none; gap: 0; }
+    .info.sin-detalle .info-cell { border: 1px solid var(--line); }
+    .info.sin-detalle .info-cell + .info-cell { border-left: none; } }
+
+  .info-cell { background: var(--surface); padding: 26px 24px 28px; display: grid; gap: 9px; align-content: start; }
+  .info-cell .k { font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--oliva); }
+  .info-cell h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -.005em; }
+  .info-cell p { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-soft); }
+
+  .envios {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .envios li { display: grid; grid-template-columns: 80px 1fr; gap: 10px; }
+
+  .envios b {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--oliva);
+    padding-top: 3px;
+  }
+
+  /* ---------- pie ---------- */
+  footer {
+    margin-top: 60px;
+    border-top: 1px solid var(--line);
+    padding-block: 30px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--ink-faint);
+  }
+
+  footer .script { font-size: 22px; color: var(--vino); }
+  footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line); }
+  footer a:hover { color: var(--vino); border-color: var(--vino); }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  /* ---------- paneles ---------- */
+  .veil { position: fixed; inset: 0; z-index: 60; background: rgba(28,26,22,.5); }
+
+  .panel {
+    position: fixed;
+    z-index: 61;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    overscroll-behavior: contain;
+  }
+
+  #cart {
+    top: 0; right: 0; bottom: 0;
+    width: min(410px, 100%);
+    border-left: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 20px; border-bottom: 1px solid var(--line-soft); flex: 0 0 auto;
+  }
+
+  .panel-head h2 { margin: 0; font-size: 19px; font-weight: 500; }
+
+  .x {
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 999px; border: 1px solid var(--line);
+    font-size: 17px; line-height: 1; color: var(--ink-soft);
+  }
+
+  .x:hover { border-color: var(--vino); color: var(--vino); }
+
+  .panel-body { flex: 1 1 auto; overflow-y: auto; padding: 16px 20px; }
+
+  .panel-foot {
+    flex: 0 0 auto; border-top: 1px solid var(--line-soft);
+    padding: 14px 20px 18px; display: grid; gap: 11px; background: var(--surface);
+  }
+
+  .linea-item {
+    display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center;
+    padding-block: 12px; border-bottom: 1px solid var(--line-soft);
+  }
+
+  .linea-item:last-child { border-bottom: none; }
+  .linea-item .thumb { width: 52px; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2); }
+  .linea-item .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .linea-item .n1 { font-size: 12px; letter-spacing: .12em; color: var(--oliva); }
+  .linea-item .n2 { font-size: 13.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .qty button { width: 30px; height: 30px; display: grid; place-items: center; font-size: 15px; color: var(--ink-soft); }
+  .qty button:hover { background: var(--surface-2); color: var(--vino); }
+  .qty span { min-width: 22px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .totales { display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; }
+  .totales b { font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  .fine { font-size: 12.5px; color: var(--ink-faint); margin: 0; line-height: 1.5; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; padding: 13px 20px; border-radius: 999px;
+    background: var(--vino); color: var(--on-vino);
+    font-size: 15.5px; font-weight: 500; transition: background .15s;
+  }
+
+  .btn:hover { background: var(--vino-hov); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  .btn-soft {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; padding: 12px 20px; border-radius: 999px;
+    border: 1px solid var(--line); font-size: 14.5px; color: var(--ink-soft);
+  }
+
+  .btn-soft:hover { border-color: var(--vino); color: var(--vino); }
+
+  #ficha {
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(760px, calc(100% - 28px));
+    max-height: min(88vh, 760px);
+    border: 1px solid var(--line);
+  }
+
+  .ficha-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 620px) { .ficha-grid { grid-template-columns: 1fr 1fr; gap: 22px; } }
+
+  .ficha-fotos { display: grid; gap: 6px; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .ficha-fotos div { aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2); }
+  .ficha-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .ficha-txt { display: grid; gap: 12px; align-content: start; }
+  .ficha-txt .cod { font-size: 12.5px; letter-spacing: .16em; }
+  .ficha-txt .p { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .ficha-txt .p[data-hay="0"] { color: var(--agotado); text-decoration: line-through; }
+  .ficha-txt .lin { font-family: "Marck Script", cursive; font-size: 28px; color: var(--vino); line-height: 1; }
+  .ficha-txt p { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--ink-soft); }
+
+  .nota {
+    border-left: 2px solid var(--oliva);
+    padding-left: 12px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  #msg {
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(470px, calc(100% - 28px));
+    max-height: min(84vh, 620px);
+    border: 1px solid var(--line);
+  }
+
+  .chat {
+    background: var(--surface-2);
+    border-radius: 12px 12px 12px 3px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="draft">Despacho a todo Chile &middot; Pedidos por WhatsApp</div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="mark">
+      <b>Magnolia</b>
+      <span>collares con estilo</span>
+    </div>
+    <button class="cart-btn" id="cartBtn" data-vacio="1" aria-label="Ver mi pedido">
+      Mi pedido <span class="n" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="sub">Hecho a mano en Chile</p>
+      <div class="script">Collares Magnolia</div>
+      <p>Diseños únicos con un sello de distinción, hechos a mano pieza por pieza.</p>
+      <p class="ig">Encuéntranos en Instagram como <a href="https://www.instagram.com/collares.magnolia/" target="_blank" rel="noopener">@collares.magnolia</a></p>
+    </div>
+  </section>
+
+  <div class="tira" id="tira"></div>
+
+  <nav class="cats" aria-label="Categorías">
+    <div class="wrap cats-in" id="cats"></div>
+  </nav>
+
+  <div class="filtros" id="filtrosBar">
+    <div class="wrap filtros-in" id="filtros"></div>
+  </div>
+
+  <section class="wrap">
+    <div class="lineadesc" id="lineadesc"></div>
+    <div id="modelo"></div>
+    <div class="grid" id="grid"></div>
+    <div id="proxima"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="info" id="info">
+      <div class="info-cell">
+        <span class="k">Así se pide</span>
+        <h3>Eliges y nos escribes</h3>
+        <p>Agrega las piezas que te gusten a tu pedido y aprieta <em>Pedir por WhatsApp</em>. Se abre la conversación con el detalle y los códigos ya escritos: solo tienes que enviarlo.</p>
+      </div>
+      <div class="info-cell">
+        <span class="k">Despacho</span>
+        <h3>A todo Chile</h3>
+        <ul class="envios">
+          <li><b>Regiones</b>Por Starken o Blue Express por pagar.</li>
+          <li><b>Chicureo</b>Envío gratis a domicilio en compras sobre $24.000.</li>
+          <li><b>Santiago</b>Entrega gratis coordinada en compras sobre $34.000.</li>
+        </ul>
+        <p>Bajo esos montos, puedes pasar a retirar tu pedido, o lo coordinamos por interno.</p>
+      </div>
+      <div class="info-cell" id="detalleCollares">
+        <span class="k">El detalle</span>
+        <h3>Nudo ajustable</h3>
+        <p>Los collares llevan cordón con nudo corredizo: lo acortas o lo alargas según el escote, sin broches que se traben.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="script">Collares Magnolia</div>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/collares.magnolia/" target="_blank" rel="noopener">@collares.magnolia</a>
+    <a href="#" id="waFoot">Escríbenos por WhatsApp</a>
+  </div>
+</footer>
+
+<div class="veil" id="veil" hidden></div>
+
+<aside class="panel" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="panel-head">
+    <h2 id="cartTitle">Mi pedido</h2>
+    <button class="x" id="cartClose" aria-label="Cerrar el pedido">&times;</button>
+  </div>
+  <div class="panel-body" id="cartBody"></div>
+  <div class="panel-foot">
+    <div class="totales"><span>Total</span><b id="cartTotal">$0</b></div>
+    <p class="fine">El despacho se coordina por WhatsApp y no está incluido en este total.</p>
+    <button class="btn" id="send" disabled>Pedir por WhatsApp</button>
+  </div>
+</aside>
+
+<div class="panel" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaCod" hidden>
+  <div class="panel-head">
+    <h2 id="fichaCod" class="cod">&nbsp;</h2>
+    <button class="x" id="fichaClose" aria-label="Cerrar la ficha">&times;</button>
+  </div>
+  <div class="panel-body">
+    <div class="ficha-grid">
+      <div class="ficha-fotos" id="fichaFotos"></div>
+      <div class="ficha-txt">
+        <div class="lin" id="fichaLinea">&nbsp;</div>
+        <div class="p" id="fichaPrecio">&nbsp;</div>
+        <div class="opciones" id="fichaOpc" hidden>
+          <span class="opc-t" id="fichaOpcT"></span>
+          <div class="opc-b" id="fichaOpcB"></div>
+        </div>
+        <p id="fichaDesc">&nbsp;</p>
+        <div class="nota" id="fichaNota" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-foot">
+    <button class="btn" id="add">Agregar a mi pedido</button>
+  </div>
+</div>
+
+<div class="panel" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgTitle" hidden>
+  <div class="panel-head">
+    <h2 id="msgTitle">El mensaje que se envía</h2>
+    <button class="x" id="msgClose" aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="panel-body"><div class="chat" id="msgText"></div></div>
+  <div class="panel-foot">
+    <p class="fine">En la página final este botón abre WhatsApp con este mensaje ya escrito. Acá está solo para mostrarte cómo llega.</p>
+    <button class="btn-soft" id="msgOk">Entendido</button>
+  </div>
+</div>
+
+<script src="datos.js" charset="utf-8"></script>
+<script>
+(function () {
+  "use strict";
+
+  var WHATSAPP = "56988466555";
+  var MODO_MAQUETA = false;
+
+  var CATEGORIAS = window.MAGNOLIA.categorias;
+  var PRODUCTOS = window.MAGNOLIA.productos;
+
+  var DESTACADAS = ["pop-07.jpg", "summer-21.jpg", "bloom-27.jpg", "clasic-05.jpg", "chic-01.jpg"];
+
+  var categoria = CATEGORIAS[0].id;
+  var filtro = "Todos";
+  var soloHay = false;
+  var pedido = leer();
+  var abierto = null;
+  var ultimoFoco = null;
+  var fichaActual = null;
+  var opcionSel = 0;
+
+  /* "Boho" -> "Línea Boho"; los "Modelo 1/2" van solos */
+  function etiquetaLinea(n) { return /^Modelo/.test(n) ? n : "Línea " + n; }
+
+  /* precio para mostrar: las piezas con foto de varios collares llevan " c/u" */
+  function precioTxt(p) { return clp(p.precio) + (p.cu ? " c/u" : ""); }
+
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function clp(n) { return "$" + n.toLocaleString("es-CL"); }
+
+  function porCodigo(c) {
+    for (var i = 0; i < PRODUCTOS.length; i++) if (PRODUCTOS[i].codigo === c) return PRODUCTOS[i];
+    return null;
+  }
+
+  function cat(id) {
+    for (var i = 0; i < CATEGORIAS.length; i++) if (CATEGORIAS[i].id === id) return CATEGORIAS[i];
+    return CATEGORIAS[0];
+  }
+
+  function deCategoria(id) {
+    return PRODUCTOS.filter(function (p) { return p.categoria === id; });
+  }
+
+  function descLinea(n) {
+    var ls = cat(categoria).lineas;
+    for (var i = 0; i < ls.length; i++) if (ls[i].nombre === n) return ls[i].desc;
+    return "";
+  }
+
+  function leer() {
+    try { var r = localStorage.getItem("magnolia-pedido"); return r ? JSON.parse(r) : {}; }
+    catch (e) { return {}; }
+  }
+
+  function guardar() {
+    try { localStorage.setItem("magnolia-pedido", JSON.stringify(pedido)); } catch (e) {}
+  }
+
+  function total() {
+    var t = 0;
+    for (var c in pedido) { var p = porCodigo(c.split("#")[0]); if (p) t += p.precio * pedido[c]; }
+    return t;
+  }
+
+  /* claves del pedido en el orden del catálogo; "SUMMER-04#2" = collar 2 de esa foto */
+  function clavesPedido() {
+    var orden = {};
+    PRODUCTOS.forEach(function (p, i) { orden[p.codigo] = i; });
+    return Object.keys(pedido).filter(function (k) { return porCodigo(k.split("#")[0]); }).sort(function (a, b) {
+      var pa = orden[a.split("#")[0]], pb = orden[b.split("#")[0]];
+      return pa !== pb ? pa - pb : a.localeCompare(b);
+    });
+  }
+
+  function nombreLinea(k) {
+    var s = k.split("#");
+    var p = porCodigo(s[0]);
+    return s[0] + (s[1] ? " · " + cap((p && p.item) || "collar") + " " + s[1] : "");
+  }
+
+  function unidades() { var n = 0; for (var c in pedido) n += pedido[c]; return n; }
+
+  /* ---------- tira del encabezado ---------- */
+  (function tira() {
+    var html = "";
+    DESTACADAS.forEach(function (f, i) {
+      html += '<div><img src="fotos/' + f + '" alt="" ' + (i > 1 ? 'loading="lazy"' : "") + '></div>';
+    });
+    document.getElementById("tira").innerHTML = html;
+  })();
+
+  /* ---------- categorías ---------- */
+  function pintarCategorias() {
+    document.getElementById("cats").innerHTML = CATEGORIAS.map(function (c) {
+      var n = deCategoria(c.id).length;
+      return '<button class="cat" data-c="' + c.id + '" aria-pressed="' + (categoria === c.id) + '">' +
+        c.nombre + (n ? '<span class="c">' + n + '</span>' : "") + '</button>';
+    }).join("");
+  }
+
+  document.getElementById("cats").addEventListener("click", function (e) {
+    var b = e.target.closest(".cat");
+    if (!b || b.getAttribute("data-c") === categoria) return;
+    categoria = b.getAttribute("data-c");
+    filtro = "Todos";
+    pintarCategorias();
+    pintarFiltros();
+    pintarGrilla();
+  });
+
+  /* ---------- filtros de línea ---------- */
+  function pintarFiltros() {
+    var c = cat(categoria);
+    var barra = document.getElementById("filtrosBar");
+    if (!c.lineas.length) { barra.hidden = true; return; }
+    barra.hidden = false;
+
+    var html = '<button class="chip" data-f="Todos" aria-pressed="' + (filtro === "Todos") +
+      '">Todos<span class="c">' + deCategoria(c.id).length + '</span></button>';
+    c.lineas.forEach(function (l) {
+      var n = deCategoria(c.id).filter(function (p) { return p.linea === l.nombre; }).length;
+      html += '<button class="chip" data-f="' + l.nombre + '" aria-pressed="' + (filtro === l.nombre) +
+        '">' + l.nombre + '<span class="c">' + n + '</span></button>';
+    });
+    html += '<label class="solo"><input type="checkbox" id="soloHay"' + (soloHay ? " checked" : "") +
+      '> Solo disponibles</label>';
+    document.getElementById("filtros").innerHTML = html;
+    document.getElementById("soloHay").addEventListener("change", function () {
+      soloHay = this.checked;
+      pintarGrilla();
+    });
+  }
+
+  document.getElementById("filtros").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    filtro = b.getAttribute("data-f");
+    pintarFiltros();
+    pintarGrilla();
+  });
+
+  /* ---------- grilla ---------- */
+  function visibles() {
+    return deCategoria(categoria).filter(function (p) {
+      if (filtro !== "Todos" && p.linea !== filtro) return false;
+      if (soloHay && !p.hay) return false;
+      return true;
+    });
+  }
+
+  function pintarGrilla() {
+    var c = cat(categoria);
+    /* el detalle del nudo ajustable es solo de los collares */
+    var esCollares = categoria === "collares";
+    document.getElementById("detalleCollares").hidden = !esCollares;
+    document.getElementById("info").classList.toggle("sin-detalle", !esCollares);
+    var ld = document.getElementById("lineadesc");
+    var grid = document.getElementById("grid");
+    var prox = document.getElementById("proxima");
+    /* fotos de modelo: se ven en "Todos" y en la línea a la que corresponden */
+    var fm = (c.modelos || []).filter(function (m) { return filtro === "Todos" || m.para.indexOf(filtro) !== -1; });
+    document.getElementById("modelo").innerHTML = fm.length
+      ? '<div class="modelos">' + fm.map(function (m) {
+          return '<div class="modelo"><img src="fotos/' + m.foto + '" alt="Pulseras ' + m.para.join(" y ") + ' Magnolia"></div>';
+        }).join("") + '</div>'
+      : "";
+
+    /* categoría todavía sin productos cargados */
+    if (!deCategoria(c.id).length) {
+      ld.innerHTML = "";
+      grid.innerHTML = "";
+      grid.hidden = true;
+      prox.innerHTML = '<div class="proxima"><div class="script">' + c.nombre + '</div>' +
+        '<p>Estamos preparando esta sección: las fotos y los precios de las pulseras llegan pronto.</p>' +
+        '<a href="#" data-avisar="' + c.nombre + '">Escríbenos y te avisamos</a></div>';
+      return;
+    }
+
+    prox.innerHTML = "";
+    grid.hidden = false;
+
+    if (filtro === "Todos") {
+      var txtIntro = '<p>' + (c.intro || "") + ' Cada pieza tiene su código: úsalo para pedirla y así sabemos exactamente cuál es.</p>';
+      if (c.textoBajoModelos) {
+        /* el texto va debajo de las fotos de modelo */
+        ld.innerHTML = '<div class="script">' + c.nombre + '</div>';
+        document.getElementById("modelo").insertAdjacentHTML("beforeend", '<div class="lineadesc">' + txtIntro + '</div>');
+      } else {
+        ld.innerHTML = '<div class="script">' + c.nombre + '</div>' + txtIntro;
+      }
+    } else {
+      ld.innerHTML = '<div class="script">' + etiquetaLinea(filtro) + '</div><p>' + descLinea(filtro) + '</p>';
+    }
+
+    var lista = visibles(), html = "";
+    lista.forEach(function (p, i) {
+      html += '<button class="card" data-c="' + p.codigo + '">' +
+        '<span class="shot" data-hay="' + (p.hay ? "1" : "0") + '">' +
+          '<img src="fotos/' + p.fotos[0] + '" alt="' + p.codigo + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : "") +
+            (i > 7 ? ' loading="lazy"' : "") + '>' +
+          (p.fotos.length > 1 ? '<span class="dos">2 usos</span>' : "") +
+          (p.hay ? "" : '<span class="etq">Agotado</span>') +
+        '</span>' +
+        '<span class="card-meta"><span class="cod">' + p.codigo + '</span>' +
+        '<span class="precio" data-hay="' + (p.hay ? "1" : "0") + '">' + precioTxt(p) + '</span></span>' +
+      '</button>';
+    });
+    document.getElementById("grid").innerHTML = html ||
+      '<p class="vacio" style="grid-column:1/-1">No queda nada disponible en esta línea por ahora.</p>';
+  }
+
+  document.getElementById("grid").addEventListener("click", function (e) {
+    var c = e.target.closest(".card");
+    if (c) abrirFicha(c.getAttribute("data-c"), c);
+  });
+
+  /* ---------- paneles ---------- */
+  var veil = document.getElementById("veil");
+
+  function abrir(id, foco) {
+    if (abierto && abierto !== id) document.getElementById(abierto).hidden = true;
+    ultimoFoco = foco || document.activeElement;
+    abierto = id;
+    veil.hidden = false;
+    document.getElementById(id).hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function cerrar() {
+    if (abierto) document.getElementById(abierto).hidden = true;
+    abierto = null;
+    veil.hidden = true;
+    document.body.style.overflow = "";
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+
+  veil.addEventListener("click", cerrar);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && abierto) cerrar(); });
+
+  /* ---------- ficha ---------- */
+  function abrirFicha(codigo, foco) {
+    var p = porCodigo(codigo);
+    if (!p) return;
+    fichaActual = p;
+    document.getElementById("fichaCod").textContent = p.codigo;
+    document.getElementById("fichaFotos").innerHTML = p.fotos.map(function (f, i) {
+      var marcas = "";
+      if (i === 0 && p.marcas) {
+        p.marcas.forEach(function (m, k) {
+          marcas += '<button class="marca" data-o="' + (k + 1) + '" aria-pressed="false" aria-label="' + cap(p.item || "collar") + ' ' + (k + 1) +
+            '" style="left:' + m[0] + '%;top:' + m[1] + '%">' + (k + 1) + '</button>';
+        });
+      }
+      return '<div class="foto-wrap"><img src="fotos/' + f + '" alt="' + p.codigo + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : "") + '>' + marcas + '</div>';
+    }).join("");
+    opcionSel = 0;
+    var opc = document.getElementById("fichaOpc");
+    if (p.opciones && p.hay) {
+      var it = p.item || "collar", fem = it === "pulsera";
+      document.getElementById("fichaOpcT").textContent = "¿Cuál de " + (fem ? "las " : "los ") + p.opciones + " quieres? Los números están en la foto, " + (p.orden || "de izquierda a derecha") + ".";
+      var bs = "";
+      for (var k = 1; k <= p.opciones; k++) bs += '<button class="chip" data-o="' + k + '" aria-pressed="false">' + cap(it) + ' ' + k + '</button>';
+      document.getElementById("fichaOpcB").innerHTML = bs;
+      opc.hidden = false;
+    } else {
+      opc.hidden = true;
+    }
+    document.getElementById("fichaLinea").textContent = etiquetaLinea(p.linea);
+    var pr = document.getElementById("fichaPrecio");
+    pr.textContent = precioTxt(p);
+    pr.setAttribute("data-hay", p.hay ? "1" : "0");
+    document.getElementById("fichaDesc").textContent = descLinea(p.linea) + (p.extra ? " " + p.extra : "");
+    var nota = document.getElementById("fichaNota");
+    if (p.linea === "Chic") {
+      nota.textContent = "Los collares Chic tienen dos formas de uso: corto al cuello o largo con las tiras sueltas.";
+      nota.hidden = false;
+    } else {
+      nota.hidden = true;
+    }
+    var add = document.getElementById("add");
+    refrescarAgregar();
+    abrir("ficha", foco);
+    document.getElementById("fichaClose").focus();
+  }
+
+  function refrescarAgregar() {
+    var p = fichaActual, add = document.getElementById("add");
+    if (!p) return;
+    var falta = p.opciones && p.hay && !opcionSel;
+    add.disabled = !p.hay || !!falta;
+    add.textContent = !p.hay ? "Agotado por ahora" : (falta ? "Elige cuál " + (p.item || "collar") + " quieres" : "Agregar a mi pedido");
+  }
+
+  function elegir(n) {
+    opcionSel = n;
+    document.querySelectorAll("#ficha [data-o]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-o")) === n));
+    });
+    refrescarAgregar();
+  }
+
+  document.getElementById("ficha").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-o]");
+    if (b) elegir(Number(b.getAttribute("data-o")));
+  });
+
+  document.getElementById("fichaClose").addEventListener("click", cerrar);
+
+  document.getElementById("add").addEventListener("click", function () {
+    if (!fichaActual) return;
+    var clave = fichaActual.opciones ? fichaActual.codigo + "#" + opcionSel : fichaActual.codigo;
+    if (fichaActual.opciones && !opcionSel) return;
+    pedido[clave] = (pedido[clave] || 0) + 1;
+    guardar();
+    abrirPedido();
+  });
+
+  /* ---------- pedido ---------- */
+  var cartBtn = document.getElementById("cartBtn");
+  var cartBody = document.getElementById("cartBody");
+
+  function abrirPedido(foco) {
+    pintarPedido();
+    abrir("cart", foco);
+    document.getElementById("cartClose").focus();
+  }
+
+  cartBtn.addEventListener("click", function () { abrirPedido(cartBtn); });
+  document.getElementById("cartClose").addEventListener("click", cerrar);
+
+  function pintarPedido() {
+    var n = unidades();
+    document.getElementById("cartCount").textContent = String(n);
+    cartBtn.setAttribute("data-vacio", n ? "0" : "1");
+    document.getElementById("cartTotal").textContent = clp(total());
+    document.getElementById("send").disabled = n === 0;
+
+    if (!n) {
+      cartBody.innerHTML = '<p class="vacio">Todavía no eliges ningún collar.</p>';
+      return;
+    }
+
+    var html = "";
+    clavesPedido().forEach(function (k) {
+      var p = porCodigo(k.split("#")[0]), q = pedido[k];
+      var nombre = nombreLinea(k);
+      html += '<div class="linea-item">' +
+        '<span class="thumb"><img src="fotos/' + p.fotos[0] + '" alt=""' + (p.pos ? ' style="object-position:' + p.pos + '"' : "") + '></span>' +
+        '<span><span class="n1">' + nombre + '</span><br>' +
+        '<span class="n2">' + clp(p.precio * q) + '</span></span>' +
+        '<span class="qty">' +
+          '<button data-menos="' + k + '" aria-label="Quitar uno de ' + nombre + '">&minus;</button>' +
+          '<span>' + q + '</span>' +
+          '<button data-mas="' + k + '" aria-label="Agregar uno de ' + nombre + '">+</button>' +
+        '</span></div>';
+    });
+    cartBody.innerHTML = html;
+  }
+
+  cartBody.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var mas = b.getAttribute("data-mas"), menos = b.getAttribute("data-menos");
+    if (mas) pedido[mas] = (pedido[mas] || 0) + 1;
+    if (menos) {
+      pedido[menos] = (pedido[menos] || 0) - 1;
+      if (pedido[menos] <= 0) delete pedido[menos];
+    }
+    guardar();
+    pintarPedido();
+  });
+
+  /* ---------- WhatsApp ---------- */
+  function textoPedido() {
+    var l = ["¡Hola Magnolia! Quiero hacer un pedido:", ""];
+    clavesPedido().forEach(function (k) {
+      var p = porCodigo(k.split("#")[0]), q = pedido[k];
+      l.push("• " + q + " × " + nombreLinea(k) + " (" + p.linea + ") — " + clp(p.precio * q));
+    });
+    l.push("", "Total: " + clp(total()), "", "Mi nombre es: ", "Despacho a: ");
+    return l.join("\n");
+  }
+
+  function mostrarMensaje(texto, foco) {
+    if (MODO_MAQUETA) {
+      document.getElementById("msgText").textContent = texto;
+      abrir("msg", foco);
+      document.getElementById("msgClose").focus();
+      return;
+    }
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+  }
+
+  document.getElementById("send").addEventListener("click", function () {
+    mostrarMensaje(textoPedido(), this);
+  });
+
+  document.getElementById("msgClose").addEventListener("click", cerrar);
+  document.getElementById("msgOk").addEventListener("click", cerrar);
+
+  document.getElementById("waFoot").addEventListener("click", function (e) {
+    e.preventDefault();
+    mostrarMensaje("¡Hola Magnolia! Quiero consultar por una pieza.", this);
+  });
+
+  document.getElementById("proxima").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-avisar]");
+    if (!a) return;
+    e.preventDefault();
+    mostrarMensaje("¡Hola Magnolia! Quiero que me avisen cuando estén las " +
+      a.getAttribute("data-avisar").toLowerCase() + ".", a);
+  });
+
+  /* ---------- arranque ---------- */
+  pintarCategorias();
+  pintarFiltros();
+  pintarGrilla();
+  pintarPedido();
+})();
+</script>
+
+
