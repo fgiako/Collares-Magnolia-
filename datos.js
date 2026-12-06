@@ -30,7 +30,7 @@ window.MAGNOLIA = {
     }
   ],
   productos: [
-    { codigo: "BOHO-01", categoria: "collares", linea: "Boho", precio: 10000, hay: true, fotos: ["boho-01.jpg"] },
+    { codigo: "BOHO-01", categoria: "collares", linea: "Boho", precio: 10000, hay: false, fotos: ["boho-01.jpg"] },
     { codigo: "BOHO-02", categoria: "collares", linea: "Boho", precio: 10000, hay: true, fotos: ["boho-02.jpg"] },
     { codigo: "BOHO-03", categoria: "collares", linea: "Boho", precio: 10000, hay: false, fotos: ["boho-03.jpg"] },
     { codigo: "BOHO-04", categoria: "collares", linea: "Boho", precio: 10000, hay: false, fotos: ["boho-04.jpg"] },
