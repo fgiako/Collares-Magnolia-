@@ -4,7 +4,7 @@
 window.MAGNOLIA = {
   categorias: [
     {
-      id: "collares", nombre: "Collares", intro: "Seis líneas, del más natural al más vibrante.",
+      id: "collares", nombre: "Collares", intro: "Seis líneas, del más natural al más vibrante, y todos con nudo ajustable para dejarlos a tu medida.",
       lineas: [
         { nombre: "Boho", desc: "Collares inspirados en un estilo bohemio, naturales y relajados, con un aire libre y creativo." },
         { nombre: "Clasic", desc: "Collares tradicionales pero sofisticados, elegantes y atemporales, con distinción." },
