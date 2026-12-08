@@ -53,7 +53,6 @@ window.MAGNOLIA = {
     { codigo: "BOHO-21", categoria: "collares", linea: "Boho", precio: 12000, hay: false, fotos: ["boho-15.jpg"] },
     { codigo: "BOHO-22", categoria: "collares", linea: "Boho", precio: 12000, hay: true, fotos: ["boho-16.jpg"] },
     { codigo: "BOHO-23", categoria: "collares", linea: "Boho", precio: 12000, hay: false, fotos: ["boho-17.jpg"] },
-    { codigo: "BOHO-24", categoria: "collares", linea: "Boho", precio: 12000, hay: true, fotos: ["boho-24.jpg"] },
     { codigo: "CLASIC-01", categoria: "collares", linea: "Clasic", precio: 12000, hay: false, fotos: ["clasic-01.jpg"] },
     { codigo: "CLASIC-02", categoria: "collares", linea: "Clasic", precio: 12000, hay: true, fotos: ["clasic-02.jpg"] },
     { codigo: "CLASIC-03", categoria: "collares", linea: "Clasic", precio: 12000, hay: false, fotos: ["clasic-03.jpg"] },
