@@ -63,7 +63,7 @@ window.MAGNOLIA = {
     { codigo: "CLASIC-07", categoria: "collares", linea: "Clasic", precio: 14000, hay: true, fotos: ["clasic-07.jpg"] },
     { codigo: "BLOOM-01", categoria: "collares", linea: "Bloom", precio: 12000, hay: false, fotos: ["bloom-01.jpg"] },
     { codigo: "BLOOM-02", categoria: "collares", linea: "Bloom", precio: 12000, hay: true, fotos: ["bloom-02.jpg"] },
-    { codigo: "BLOOM-03", categoria: "collares", linea: "Bloom", precio: 12000, hay: true, fotos: ["bloom-03.jpg"] },
+    { codigo: "BLOOM-03", categoria: "collares", linea: "Bloom", precio: 12000, hay: false, fotos: ["bloom-03.jpg"] },
     { codigo: "BLOOM-04", categoria: "collares", linea: "Bloom", precio: 12000, hay: false, fotos: ["bloom-04.jpg"] },
     { codigo: "BLOOM-05", categoria: "collares", linea: "Bloom", precio: 12000, hay: false, fotos: ["bloom-05.jpg"] },
     { codigo: "BLOOM-06", categoria: "collares", linea: "Bloom", precio: 12000, hay: false, fotos: ["bloom-06.jpg"] },
