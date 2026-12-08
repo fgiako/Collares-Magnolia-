@@ -797,7 +797,7 @@
   var CATEGORIAS = window.MAGNOLIA.categorias;
   var PRODUCTOS = window.MAGNOLIA.productos;
 
-  var DESTACADAS = ["boho-07.jpg", "summer-21.jpg", "bloom-27.jpg", "clasic-05.jpg", "chic-01.jpg"];
+  var DESTACADAS = ["boho-07.jpg", "summer-21.jpg", "bloom-27.jpg", "summer-14.jpg", "chic-01.jpg"];
 
   var categoria = CATEGORIAS[0].id;
   var filtro = "Todos";
@@ -931,8 +931,49 @@
   });
 
   /* ---------- grilla ---------- */
+  /* Orden mezclado para "Todos" en collares: las líneas se alternan en vez de ir
+     una tras otra, y dentro de cada línea el orden es fijo pero salteado.
+     Es siempre el mismo (no cambia al recargar). Para fijar cuáles van primero,
+     agrégalos a ORDEN_INICIO. */
+  var ORDEN_INICIO = ["SUMMER-22"];
+
+  function mezclado(lista) {
+    var semilla = 20260101;
+    function azar() {                       /* generador fijo: mismo resultado siempre */
+      semilla = (semilla + 0x6D2B79F5) | 0;
+      var t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    var lineas = [], porLinea = {};
+    lista.forEach(function (p) {
+      if (!porLinea[p.linea]) { porLinea[p.linea] = []; lineas.push(p.linea); }
+      porLinea[p.linea].push(p);
+    });
+    var items = [];
+    lineas.forEach(function (n, li) {
+      var g = porLinea[n].slice();
+      for (var i = g.length - 1; i > 0; i--) {          /* barajar dentro de la línea */
+        var j = Math.floor(azar() * (i + 1)), t = g[i]; g[i] = g[j]; g[j] = t;
+      }
+      g.forEach(function (p, k) {                        /* repartir cada línea a lo largo de la lista */
+        items.push({ p: p, clave: (k + 0.25 + 0.5 * azar()) / g.length + li * 1e-6 });
+      });
+    });
+    items.sort(function (a, b) { return a.clave - b.clave; });
+    var res = items.map(function (x) { return x.p; });
+    for (var q = ORDEN_INICIO.length - 1; q >= 0; q--) {
+      for (var r = 0; r < res.length; r++) {
+        if (res[r].codigo === ORDEN_INICIO[q]) { res.unshift(res.splice(r, 1)[0]); break; }
+      }
+    }
+    return res;
+  }
+
   function visibles() {
-    return deCategoria(categoria).filter(function (p) {
+    var l = deCategoria(categoria);
+    if (categoria === "collares" && filtro === "Todos") l = mezclado(l);
+    return l.filter(function (p) {
       if (filtro !== "Todos" && p.linea !== filtro) return false;
       if (soloHay && !p.hay) return false;
       return true;
