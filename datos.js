@@ -4,13 +4,12 @@
 window.MAGNOLIA = {
   categorias: [
     {
-      id: "collares", nombre: "Collares", intro: "Seis líneas, del más natural al más vibrante, y todos con nudo ajustable para dejarlos a tu medida.",
+      id: "collares", nombre: "Collares", intro: "Cinco líneas, del más natural al más vibrante, y todos con nudo ajustable para dejarlos a tu medida.",
       lineas: [
         { nombre: "Boho", desc: "Collares inspirados en un estilo bohemio, naturales y relajados, con un aire libre y creativo." },
         { nombre: "Clasic", desc: "Collares tradicionales pero sofisticados, elegantes y atemporales, con distinción." },
         { nombre: "Bloom", desc: "Diseños originales y creativos, piezas que destacan por su frescura y personalidad." },
         { nombre: "Pop", desc: "Collares llamativos, grandes y coloridos, que transmiten energía y un estilo vibrante." },
-        { nombre: "Chic", desc: "Collares minimalistas con detalles sutiles que realzan la elegancia y modernidad." },
         { nombre: "Summer", desc: "Collares con un boom de colores para resaltar en el verano." },
       ]
     },
@@ -48,11 +47,6 @@ window.MAGNOLIA = {
     { codigo: "BOHO-16", categoria: "collares", linea: "Boho", precio: 10000, hay: true, fotos: ["boho-22.jpg"] },
     { codigo: "BOHO-17", categoria: "collares", linea: "Boho", precio: 10000, hay: true, fotos: ["boho-23.jpg"] },
     { codigo: "BOHO-18", categoria: "collares", linea: "Boho", precio: 12000, hay: true, fotos: ["boho-12.jpg"] },
-    { codigo: "BOHO-19", categoria: "collares", linea: "Boho", precio: 12000, hay: false, fotos: ["boho-13.jpg"] },
-    { codigo: "BOHO-20", categoria: "collares", linea: "Boho", precio: 12000, hay: false, fotos: ["boho-14.jpg"] },
-    { codigo: "BOHO-21", categoria: "collares", linea: "Boho", precio: 12000, hay: false, fotos: ["boho-15.jpg"] },
-    { codigo: "BOHO-22", categoria: "collares", linea: "Boho", precio: 12000, hay: true, fotos: ["boho-16.jpg"] },
-    { codigo: "BOHO-23", categoria: "collares", linea: "Boho", precio: 12000, hay: false, fotos: ["boho-17.jpg"] },
     { codigo: "CLASIC-01", categoria: "collares", linea: "Clasic", precio: 12000, hay: false, fotos: ["clasic-01.jpg"] },
     { codigo: "CLASIC-02", categoria: "collares", linea: "Clasic", precio: 12000, hay: true, fotos: ["clasic-02.jpg"] },
     { codigo: "CLASIC-03", categoria: "collares", linea: "Clasic", precio: 12000, hay: false, fotos: ["clasic-03.jpg"] },
@@ -109,12 +103,6 @@ window.MAGNOLIA = {
     { codigo: "POP-15", categoria: "collares", linea: "Pop", precio: 14000, hay: true, fotos: ["pop-15.jpg"] },
     { codigo: "POP-16", categoria: "collares", linea: "Pop", precio: 14000, hay: false, fotos: ["pop-16.jpg"] },
     { codigo: "POP-17", categoria: "collares", linea: "Pop", precio: 14000, hay: false, fotos: ["pop-17.jpg"] },
-    { codigo: "CHIC-01", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-01.jpg", "chic-01-b.jpg"] },
-    { codigo: "CHIC-02", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-02.jpg", "chic-02-b.jpg"] },
-    { codigo: "CHIC-03", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-03.jpg", "chic-03-b.jpg"] },
-    { codigo: "CHIC-04", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-04.jpg", "chic-04-b.jpg"] },
-    { codigo: "CHIC-05", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-05.jpg", "chic-05-b.jpg"] },
-    { codigo: "CHIC-06", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-06.jpg", "chic-06-b.jpg"] },
     { codigo: "SUMMER-01", nuevo: true, categoria: "collares", linea: "Summer", precio: 10000, hay: true, fotos: ["summer-01.jpg"] },
     { codigo: "SUMMER-02", categoria: "collares", linea: "Summer", precio: 10000, hay: true, cu: true, opciones: 3, marcas: [[30,60],[72,76],[76,38]], fotos: ["summer-02.jpg"] },
     { codigo: "SUMMER-03", categoria: "collares", linea: "Summer", precio: 10000, hay: true, cu: true, opciones: 3, marcas: [[24,52],[55,46],[82,55]], fotos: ["summer-03.jpg"] },
