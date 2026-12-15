@@ -141,6 +141,7 @@ window.MAGNOLIA = {
     { codigo: "SUMMER-24", categoria: "collares", linea: "Summer", precio: 18000, hay: true, pos: "18% 50%", fotos: ["summer-24.jpg"] },
     { codigo: "SUMMER-25", nuevo: true, categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-25.jpg"] },
     { codigo: "SUMMER-26", nuevo: true, categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-26.jpg"] },
+    { codigo: "SUMMER-27", nuevo: true, categoria: "collares", linea: "Summer", precio: 14000, hay: true, fotos: ["summer-27.jpg"] },
     { codigo: "HNUDO-01", categoria: "pulseras-hombre", linea: "Nudo ajustable", precio: 7990, hay: true, fotos: ["hnudo-01.jpg"] },
     { codigo: "HNUDO-02", categoria: "pulseras-hombre", linea: "Nudo ajustable", precio: 7990, hay: true, cu: true, item: "pulsera", orden: "de arriba hacia abajo", opciones: 2, marcas: [[91,45],[88,58]], fotos: ["hnudo-02.jpg"] },
     { codigo: "HNUDO-03", categoria: "pulseras-hombre", linea: "Nudo ajustable", precio: 7990, hay: true, fotos: ["hnudo-03.jpg"] },
