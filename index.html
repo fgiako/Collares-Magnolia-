@@ -380,6 +380,22 @@
     padding-block: 5px;
   }
 
+  .nuevo {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    background: var(--vino);
+    color: var(--ground);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.18);
+    z-index: 2;
+  }
+  .cod .nuevo { position: static; display: inline-block; margin-left: 10px; vertical-align: middle; font-size: 10px; padding: 3px 8px; letter-spacing: .06em; }
+
   .dos {
     position: absolute;
     right: 8px;
@@ -967,7 +983,10 @@
         if (res[r].codigo === ORDEN_INICIO[q]) { res.unshift(res.splice(r, 1)[0]); break; }
       }
     }
-    return res;
+    /* los collares nuevos (nuevo: true) van primero; el resto queda en el orden mezclado */
+    var nuevos = res.filter(function (p) { return p.nuevo && p.hay; });
+    var resto = res.filter(function (p) { return !(p.nuevo && p.hay); });
+    return nuevos.concat(resto);
   }
 
   function visibles() {
@@ -1030,6 +1049,7 @@
         '<span class="shot" data-hay="' + (p.hay ? "1" : "0") + '">' +
           '<img src="fotos/' + p.fotos[0] + '" alt="' + p.codigo + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : "") +
             (i > 7 ? ' loading="lazy"' : "") + '>' +
+          (p.nuevo && p.hay ? '<span class="nuevo">¡Nuevo!</span>' : "") +
           (p.fotos.length > 1 ? '<span class="dos">2 usos</span>' : "") +
           (p.hay ? "" : '<span class="etq">Agotado</span>') +
         '</span>' +
@@ -1074,7 +1094,7 @@
     var p = porCodigo(codigo);
     if (!p) return;
     fichaActual = p;
-    document.getElementById("fichaCod").textContent = p.codigo;
+    document.getElementById("fichaCod").innerHTML = p.codigo + (p.nuevo && p.hay ? '<span class="nuevo">¡Nuevo!</span>' : "");
     document.getElementById("fichaFotos").innerHTML = p.fotos.map(function (f, i) {
       var marcas = "";
       if (i === 0 && p.marcas) {
