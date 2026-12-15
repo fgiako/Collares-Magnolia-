@@ -1022,6 +1022,9 @@
       if (soloHay && !p.hay) return false;
       return true;
     });
+    if (!orden && filtro !== "Todos") {       /* destacados dentro de una línea: primero los nuevos, luego el orden numérico */
+      l = l.filter(function (p) { return p.nuevo && p.hay; }).concat(l.filter(function (p) { return !(p.nuevo && p.hay); }));
+    }
     if (orden) {                              /* por precio: los agotados van al final; empates en el orden de siempre */
       var pos = new Map(l.map(function (p, i) { return [p, i]; }));
       l = l.slice().sort(function (a, b) {
