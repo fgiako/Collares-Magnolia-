@@ -115,7 +115,7 @@ window.MAGNOLIA = {
     { codigo: "CHIC-04", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-04.jpg", "chic-04-b.jpg"] },
     { codigo: "CHIC-05", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-05.jpg", "chic-05-b.jpg"] },
     { codigo: "CHIC-06", categoria: "collares", linea: "Chic", precio: 14000, hay: false, fotos: ["chic-06.jpg", "chic-06-b.jpg"] },
-    { codigo: "SUMMER-01", categoria: "collares", linea: "Summer", precio: 10000, hay: true, fotos: ["summer-01.jpg"] },
+    { codigo: "SUMMER-01", nuevo: true, categoria: "collares", linea: "Summer", precio: 10000, hay: true, fotos: ["summer-01.jpg"] },
     { codigo: "SUMMER-02", categoria: "collares", linea: "Summer", precio: 10000, hay: true, cu: true, opciones: 3, marcas: [[30,60],[72,76],[76,38]], fotos: ["summer-02.jpg"] },
     { codigo: "SUMMER-03", categoria: "collares", linea: "Summer", precio: 10000, hay: true, cu: true, opciones: 3, marcas: [[24,52],[55,46],[82,55]], fotos: ["summer-03.jpg"] },
     { codigo: "SUMMER-04", categoria: "collares", linea: "Summer", precio: 14000, hay: true, cu: true, opciones: 3, marcas: [[12,70],[50,22],[85,62]], fotos: ["summer-04.jpg"] },
