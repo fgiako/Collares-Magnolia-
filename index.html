@@ -637,6 +637,10 @@
   .ficha-fotos { display: grid; gap: 6px; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .ficha-fotos div { aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2); }
   .ficha-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* fotos una bajo otra, completas (p.apiladas), por ejemplo cuando sale una pulsera al borde */
+  .ficha-fotos.apiladas { grid-auto-flow: row; grid-auto-columns: auto; }
+  .ficha-fotos.apiladas div { aspect-ratio: auto; }
+  .ficha-fotos.apiladas img { height: auto; }
 
   .ficha-txt { display: grid; gap: 12px; align-content: start; }
   .ficha-txt .cod { font-size: 12.5px; letter-spacing: .16em; }
@@ -1050,7 +1054,7 @@
           '<img src="fotos/' + p.fotos[0] + '" alt="' + p.codigo + '"' + (p.pos ? ' style="object-position:' + p.pos + '"' : "") +
             (i > 7 ? ' loading="lazy"' : "") + '>' +
           (p.nuevo && p.hay ? '<span class="nuevo">¡Nuevo!</span>' : "") +
-          (p.fotos.length > 1 ? '<span class="dos">2 usos</span>' : "") +
+          (p.fotos.length > 1 && p.linea === "Chic" ? '<span class="dos">2 usos</span>' : "") +
           (p.hay ? "" : '<span class="etq">Agotado</span>') +
         '</span>' +
         '<span class="card-meta"><span class="cod">' + p.codigo + '</span>' +
@@ -1095,6 +1099,7 @@
     if (!p) return;
     fichaActual = p;
     document.getElementById("fichaCod").innerHTML = p.codigo + (p.nuevo && p.hay ? '<span class="nuevo">¡Nuevo!</span>' : "");
+    document.getElementById("fichaFotos").className = "ficha-fotos" + (p.apiladas ? " apiladas" : "");
     document.getElementById("fichaFotos").innerHTML = p.fotos.map(function (f, i) {
       var marcas = "";
       if (i === 0 && p.marcas) {
