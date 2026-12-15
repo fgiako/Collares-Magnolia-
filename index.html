@@ -310,8 +310,16 @@
 
   .chip .c { font-size: 11.5px; opacity: .65; margin-left: 5px; font-variant-numeric: tabular-nums; }
 
+  .extras { margin-left: auto; display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+  .orden { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
+  .orden select {
+    font: inherit; font-size: 13.5px; color: var(--ink);
+    background: transparent; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; cursor: pointer;
+  }
+  .orden select:hover, .orden select:focus-visible { border-color: var(--vino); }
+
   .solo {
-    margin-left: auto;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -822,6 +830,7 @@
   var categoria = CATEGORIAS[0].id;
   var filtro = "Todos";
   var soloHay = false;
+  var orden = "";   /* "" = destacados, "asc" / "desc" = por precio */
   var pedido = leer();
   var abierto = null;
   var ultimoFoco = null;
@@ -914,6 +923,7 @@
     if (!b || b.getAttribute("data-c") === categoria) return;
     categoria = b.getAttribute("data-c");
     filtro = "Todos";
+    orden = "";
     pintarCategorias();
     pintarFiltros();
     pintarGrilla();
@@ -933,9 +943,20 @@
       html += '<button class="chip" data-f="' + l.nombre + '" aria-pressed="' + (filtro === l.nombre) +
         '">' + l.nombre + '<span class="c">' + n + '</span></button>';
     });
-    html += '<label class="solo"><input type="checkbox" id="soloHay"' + (soloHay ? " checked" : "") +
-      '> Solo disponibles</label>';
+    html += '<div class="extras">' +
+      '<label class="orden">Ordenar ' +
+        '<select id="orden">' +
+          '<option value=""' + (orden === "" ? " selected" : "") + '>Destacados</option>' +
+          '<option value="asc"' + (orden === "asc" ? " selected" : "") + '>Precio: menor a mayor</option>' +
+          '<option value="desc"' + (orden === "desc" ? " selected" : "") + '>Precio: mayor a menor</option>' +
+        '</select></label>' +
+      '<label class="solo"><input type="checkbox" id="soloHay"' + (soloHay ? " checked" : "") +
+      '> Solo disponibles</label></div>';
     document.getElementById("filtros").innerHTML = html;
+    document.getElementById("orden").addEventListener("change", function () {
+      orden = this.value;
+      pintarGrilla();
+    });
     document.getElementById("soloHay").addEventListener("change", function () {
       soloHay = this.checked;
       pintarGrilla();
@@ -996,11 +1017,20 @@
   function visibles() {
     var l = deCategoria(categoria);
     if (categoria === "collares" && filtro === "Todos") l = mezclado(l);
-    return l.filter(function (p) {
+    l = l.filter(function (p) {
       if (filtro !== "Todos" && p.linea !== filtro) return false;
       if (soloHay && !p.hay) return false;
       return true;
     });
+    if (orden) {                              /* por precio: los agotados van al final; empates en el orden de siempre */
+      var pos = new Map(l.map(function (p, i) { return [p, i]; }));
+      l = l.slice().sort(function (a, b) {
+        if (a.hay !== b.hay) return a.hay ? -1 : 1;
+        var d = orden === "asc" ? a.precio - b.precio : b.precio - a.precio;
+        return d || pos.get(a) - pos.get(b);
+      });
+    }
+    return l;
   }
 
   function pintarGrilla() {
