@@ -139,7 +139,6 @@ window.MAGNOLIA = {
     { codigo: "SUMMER-34", nuevo: true, categoria: "collares", linea: "Summer", precio: 16000, hay: false, fotos: ["summer-34.jpg"] },
     { codigo: "SUMMER-35", nuevo: true, categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-35.jpg"] },
     { codigo: "SUMMER-36", nuevo: true, categoria: "collares", linea: "Summer", precio: 12000, hay: true, fotos: ["summer-36.jpg"] },
-    { codigo: "SUMMER-37", nuevo: true, categoria: "collares", linea: "Summer", precio: 12000, hay: true, fotos: ["summer-37.jpg"] },
     { codigo: "SUMMER-38", nuevo: true, categoria: "collares", linea: "Summer", precio: 12000, hay: true, fotos: ["summer-38.jpg"] },
     { codigo: "SUMMER-39", nuevo: true, categoria: "collares", linea: "Summer", precio: 12000, hay: true, fotos: ["summer-39.jpg"] },
     { codigo: "SUMMER-40", nuevo: true, categoria: "collares", linea: "Summer", precio: 12000, hay: true, fotos: ["summer-40.jpg"] },
