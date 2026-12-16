@@ -117,8 +117,6 @@ window.MAGNOLIA = {
     { codigo: "SUMMER-12", categoria: "collares", linea: "Summer", precio: 14000, hay: true, extra: "Las pulseras y collares se venden por separado: revisa en la sección de pulseras todas las que están disponibles para combinar con tu collar.", fotos: ["summer-12.jpg"] },
     { codigo: "SUMMER-13", categoria: "collares", linea: "Summer", precio: 14000, hay: false, extra: "Las pulseras y collares se venden por separado: revisa en la sección de pulseras todas las que están disponibles para combinar con tu collar.", fotos: ["summer-13.jpg"] },
     { codigo: "SUMMER-14", categoria: "collares", linea: "Summer", precio: 14000, hay: true, extra: "Las pulseras y collares se venden por separado: revisa en la sección de pulseras todas las que están disponibles para combinar con tu collar.", fotos: ["summer-14.jpg"] },
-    { codigo: "SUMMER-15", categoria: "collares", linea: "Summer", precio: 16000, hay: false, fotos: ["summer-15.jpg"] },
-    { codigo: "SUMMER-16", categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-16.jpg"] },
     { codigo: "SUMMER-17", categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-17.jpg"] },
     { codigo: "SUMMER-18", categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-18.jpg"] },
     { codigo: "SUMMER-19", categoria: "collares", linea: "Summer", precio: 16000, hay: true, fotos: ["summer-19.jpg"] },
