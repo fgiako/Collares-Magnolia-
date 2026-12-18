@@ -60,7 +60,6 @@ window.MAGNOLIA = {
     { codigo: "BLOOM-10", categoria: "collares", linea: "Bloom", precio: 12000, hay: false, fotos: ["bloom-19.jpg"] },
     { codigo: "BLOOM-12", categoria: "collares", linea: "Bloom", precio: 12000, hay: true, fotos: ["bloom-21.jpg"] },
     { codigo: "BLOOM-13", categoria: "collares", linea: "Bloom", precio: 12000, hay: true, fotos: ["bloom-22.jpg"] },
-    { codigo: "BLOOM-14", categoria: "collares", linea: "Bloom", precio: 12000, hay: true, fotos: ["bloom-23.jpg"] },
     { codigo: "BLOOM-16", categoria: "collares", linea: "Bloom", precio: 14000, hay: false, fotos: ["bloom-10.jpg"] },
     { codigo: "BLOOM-17", categoria: "collares", linea: "Bloom", precio: 14000, hay: false, fotos: ["bloom-11.jpg"] },
     { codigo: "BLOOM-18", categoria: "collares", linea: "Bloom", precio: 14000, hay: false, fotos: ["bloom-12.jpg"] },
